@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Три метра — вечера живых знакомств в Ростове-на-Дону</title>
+  <meta name="description" content="Камерные вечера живых знакомств в баре-кафе в центре Ростова. Без свайпов и переписок — живые разговоры и настоящие симпатии. Ближайший вечер — 17 июля, 19:00." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Три метра — вечера живых знакомств в Ростове" />
+  <meta property="og:description" content="Камерный вечер в баре-кафе в центре. Без свайпов и переписок — живые разговоры и настоящие симпатии." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Direction A — Fraunces (display) + Inter (body) + JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:        '#0E0D0C',
+            elevated:  '#141210',
+            surface:   '#1B1815',
+            surface2:  '#221E1A',
+            fg:        '#F4EFE8',
+            muted:     '#A39A8C',
+            accent:    '#C8992F',
+            accenthi:  '#D8AC45',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans:    ['Inter', 'system-ui', 'sans-serif'],
+            mono:    ['"JetBrains Mono"', 'monospace'],
+          },
+          maxWidth: { content: '1120px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body { background: #0E0D0C; }
+
+    /* Label / eyebrow */
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+      color: #C8992F;
+    }
+
+    /* Warm placeholder "media" — swap background-image with real photos/video */
+    .media-ph {
+      position: relative;
+      background-color: #1B1815;
+      background-image:
+        radial-gradient(120% 90% at 20% 15%, rgba(200,153,47,0.22), transparent 55%),
+        radial-gradient(90% 80% at 85% 90%, rgba(120,70,30,0.30), transparent 60%),
+        linear-gradient(160deg, #241f1a 0%, #14110e 100%);
+      overflow: hidden;
+    }
+    .media-ph::after {
+      content: attr(data-label);
+      position: absolute; inset: auto 0 12px 0;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(244,239,232,0.35);
+    }
+
+    /* Film-grain overlay for warm cinematic feel */
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      opacity: 0.06; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .btn-primary {
+      background: #C8992F; color: #14110C; font-weight: 600;
+      transition: background-color .2s ease, transform .2s ease;
+    }
+    .btn-primary:hover { background: #D8AC45; }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      border: 1px solid rgba(244,239,232,0.16); color: #F4EFE8;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+    .btn-ghost:hover { border-color: rgba(200,153,47,0.6); background: rgba(200,153,47,0.06); }
+
+    .card {
+      background: #1B1815; border: 1px solid rgba(244,239,232,0.08);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: rgba(200,153,47,0.35); }
+
+    :focus-visible { outline: 2px solid #C8992F; outline-offset: 2px; border-radius: 4px; }
+
+    /* FAQ accordion */
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+    .faq-item[open] .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel > div { overflow: hidden; }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .25s ease; }
+
+    /* Modal */
+    dialog::backdrop { background: rgba(8,7,6,0.72); backdrop-filter: blur(4px); }
+    dialog[open] { animation: pop .22s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-bg text-fg font-sans antialiased selection:bg-accent/30">
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-white/5 bg-bg/70 backdrop-blur-md">
+    <div class="mx-auto max-w-content px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2" aria-label="Три метра — на главную">
+        <span class="font-display text-xl font-600 tracking-tight">Три&nbsp;метра</span>
+        <span class="hidden sm:inline eyebrow !text-muted !tracking-[0.14em]">Ростов-на-Дону</span>
+      </a>
+      <a href="#events" class="btn-primary rounded-full px-5 py-2 text-sm">Выбрать вечер</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="relative min-h-[100svh] flex items-end overflow-hidden grain">
+      <!-- Background media placeholder: replace with <video>/<img> of a past evening -->
+      <div class="media-ph absolute inset-0" data-label="Фон hero · фото/видео с вечера" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/30" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-bg/80 to-transparent" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-content px-5 pb-16 pt-28 w-full">
+        <div class="max-w-2xl">
+          <p class="eyebrow mb-5">Вечера живых знакомств</p>
+          <h1 class="font-display font-600 leading-[1.02] tracking-tight text-[2.7rem] sm:text-6xl lg:text-7xl">
+            Иногда до&nbsp;знакомства —<br class="hidden sm:block" />
+            всего <span class="text-accent italic">три метра</span>
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-muted max-w-xl leading-relaxed">
+            Камерный вечер в баре-кафе в центре Ростова. Без свайпов и переписок —
+            живые разговоры и настоящие симпатии.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="#events" class="btn-primary rounded-full px-8 py-4 text-base text-center">Выбрать вечер</a>
+            <span class="text-sm text-muted">
+              Ближайший — <span class="text-fg">пятница, 17 июля, 19:00</span>
+            </span>
+          </div>
+
+          <p class="mt-8 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted/80 flex flex-wrap gap-x-3 gap-y-1">
+            <span>Равное число парней и девушек</span><span class="text-accent/60">·</span>
+            <span>Закрытая площадка</span><span class="text-accent/60">·</span>
+            <span>12–15 пар за вечер</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ЧТО ЭТО + КАК ПРОХОДИТ ============ -->
+    <section id="how" class="mx-auto max-w-content px-5 py-20 sm:py-28">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">Что это за вечер</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight">
+          Не сайт знакомств, не свидание вслепую и не вечеринка.
+          <span class="text-muted">Пространство, где все пришли познакомиться вживую.</span>
+        </h2>
+      </div>
+
+      <ol class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="relative">
+          <div class="font-mono text-accent text-sm mb-3">01</div>
+          <h3 class="font-display text-xl font-600 mb-2">Приходишь</h3>
+          <p class="text-muted text-sm leading-relaxed">Встречаем, знакомим с форматом. Никакой неловкости — рядом ведущий.</p>
+        </li>
+        <li class="relative">
+          <div class="font-mono text-accent text-sm mb-3">02</div>
+          <h3 class="font-display text-xl font-600 mb-2">Общаешься</h3>
+          <p class="text-muted text-sm leading-relaxed">Серия коротких живых разговоров один на один. Каждый успевает познакомиться со всеми.</p>
+        </li>
+        <li class="relative">
+          <div class="font-mono text-accent text-sm mb-3">03</div>
+          <h3 class="font-display text-xl font-600 mb-2">Отмечаешь симпатии</h3>
+          <p class="text-muted text-sm leading-relaxed">Спокойно и приватно отмечаешь, с кем хочется продолжить.</p>
+        </li>
+        <li class="relative">
+          <div class="font-mono text-accent text-sm mb-3">04</div>
+          <h3 class="font-display text-xl font-600 mb-2">Совпадаете</h3>
+          <p class="text-muted text-sm leading-relaxed">При взаимной симпатии — обмен контактами и подарок для второй встречи.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ БЛИЖАЙШИЕ СОБЫТИЯ ============ -->
+    <section id="events" class="bg-elevated border-y border-white/5">
+      <div class="mx-auto max-w-content px-5 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+          <div>
+            <p class="eyebrow mb-4">Ближайшие вечера</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight">Выбери свою дату</h2>
+          </div>
+          <p class="text-sm text-muted max-w-xs">
+            Бар-кафе «Gasgas», Кировский&nbsp;просп.,&nbsp;51. Начало в&nbsp;19:00.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <!-- Card template -->
+          <article class="card rounded-2xl p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono text-accent text-sm">ПТ · 17 ИЮЛЯ</div>
+                <h3 class="font-display text-2xl font-600 mt-1">Младшая группа</h3>
+              </div>
+              <span class="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs font-mono text-muted">19:00</span>
+            </div>
+            <dl class="mt-5 space-y-1.5 text-sm text-muted">
+              <div class="flex justify-between"><dt>Девушки</dt><dd class="text-fg">22–32 · 2300 ₽</dd></div>
+              <div class="flex justify-between"><dt>Парни</dt><dd class="text-fg">25–35 · 2000 ₽</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-muted/80">Депозит в баре 700 ₽ уже включён в билет.</p>
+            <button type="button" class="btn-primary rounded-full px-6 py-3 mt-6 text-sm w-full js-register"
+              data-date="Пятница, 17 июля, 19:00" data-group="Младшая группа (22–32 / 25–35)">Записаться</button>
+          </article>
+
+          <article class="card rounded-2xl p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono text-accent text-sm">СБ · 18 ИЮЛЯ</div>
+                <h3 class="font-display text-2xl font-600 mt-1">Старшая группа</h3>
+              </div>
+              <span class="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs font-mono text-muted">19:00</span>
+            </div>
+            <dl class="mt-5 space-y-1.5 text-sm text-muted">
+              <div class="flex justify-between"><dt>Девушки</dt><dd class="text-fg">32–42 · 2300 ₽</dd></div>
+              <div class="flex justify-between"><dt>Парни</dt><dd class="text-fg">34–44 · 2000 ₽</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-muted/80">Депозит в баре 700 ₽ уже включён в билет.</p>
+            <button type="button" class="btn-primary rounded-full px-6 py-3 mt-6 text-sm w-full js-register"
+              data-date="Суббота, 18 июля, 19:00" data-group="Старшая группа (32–42 / 34–44)">Записаться</button>
+          </article>
+
+          <article class="card rounded-2xl p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono text-accent text-sm">ПТ · 24 ИЮЛЯ</div>
+                <h3 class="font-display text-2xl font-600 mt-1">Младшая группа</h3>
+              </div>
+              <span class="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs font-mono text-muted">19:00</span>
+            </div>
+            <dl class="mt-5 space-y-1.5 text-sm text-muted">
+              <div class="flex justify-between"><dt>Девушки</dt><dd class="text-fg">22–32 · 2300 ₽</dd></div>
+              <div class="flex justify-between"><dt>Парни</dt><dd class="text-fg">25–35 · 2000 ₽</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-muted/80">Депозит в баре 700 ₽ уже включён в билет.</p>
+            <button type="button" class="btn-primary rounded-full px-6 py-3 mt-6 text-sm w-full js-register"
+              data-date="Пятница, 24 июля, 19:00" data-group="Младшая группа (22–32 / 25–35)">Записаться</button>
+          </article>
+
+          <article class="card rounded-2xl p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono text-accent text-sm">СБ · 25 ИЮЛЯ</div>
+                <h3 class="font-display text-2xl font-600 mt-1">Старшая группа</h3>
+              </div>
+              <span class="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs font-mono text-muted">19:00</span>
+            </div>
+            <dl class="mt-5 space-y-1.5 text-sm text-muted">
+              <div class="flex justify-between"><dt>Девушки</dt><dd class="text-fg">32–42 · 2300 ₽</dd></div>
+              <div class="flex justify-between"><dt>Парни</dt><dd class="text-fg">34–44 · 2000 ₽</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-muted/80">Депозит в баре 700 ₽ уже включён в билет.</p>
+            <button type="button" class="btn-primary rounded-full px-6 py-3 mt-6 text-sm w-full js-register"
+              data-date="Суббота, 25 июля, 19:00" data-group="Старшая группа (32–42 / 34–44)">Записаться</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ АТМОСФЕРА + ОТЗЫВЫ ============ -->
+    <section id="gallery" class="mx-auto max-w-content px-5 py-20 sm:py-28">
+      <p class="eyebrow mb-4">Как это выглядит</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight max-w-2xl">
+        Атмосфера прошедших вечеров
+      </h2>
+
+      <!-- Gallery grid: swap media-ph blocks with real photos/video -->
+      <div class="mt-10 grid gap-3 sm:grid-cols-3 auto-rows-[180px] sm:auto-rows-[220px]">
+        <div class="media-ph rounded-xl sm:row-span-2 sm:h-full grain" data-label="Фото 1"></div>
+        <div class="media-ph rounded-xl grain" data-label="Видео"></div>
+        <div class="media-ph rounded-xl grain" data-label="Фото 2"></div>
+        <div class="media-ph rounded-xl grain" data-label="Фото 3"></div>
+        <div class="media-ph rounded-xl grain" data-label="Фото 4"></div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="mt-14 grid gap-6 sm:grid-cols-3">
+        <figure class="card rounded-2xl p-6">
+          <blockquote class="text-fg leading-relaxed">«Шёл со скепсисом, а в итоге весь вечер живые разговоры. Ни одной неловкой паузы.»</blockquote>
+          <figcaption class="mt-4 font-mono text-xs uppercase tracking-wider text-muted">Артём, 29</figcaption>
+        </figure>
+        <figure class="card rounded-2xl p-6">
+          <blockquote class="text-fg leading-relaxed">«Формат, где не нужно ничего из себя строить. Просто нормальные люди и приятное место.»</blockquote>
+          <figcaption class="mt-4 font-mono text-xs uppercase tracking-wider text-muted">Марина, 27</figcaption>
+        </figure>
+        <figure class="card rounded-2xl p-6">
+          <blockquote class="text-fg leading-relaxed">«Совпали с двумя людьми, с одним уже сходили на второе свидание. Спасибо за подарок к нему.»</blockquote>
+          <figcaption class="mt-4 font-mono text-xs uppercase tracking-wider text-muted">Дмитрий, 34</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ЧТО ВХОДИТ + ПОДАРКИ ============ -->
+    <section class="bg-elevated border-y border-white/5">
+      <div class="mx-auto max-w-content px-5 py-20 sm:py-28">
+        <p class="eyebrow mb-4">Что входит</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight max-w-2xl">Всё, чтобы вечер прошёл легко</h2>
+
+        <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- item -->
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Стильный бар-кафе</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">Приятное место в центре города, а не безликое пространство.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Закрытая площадка</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">Только участники вечера. Никаких случайных людей.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.5a6.5 6.5 0 100-13 6.5 6.5 0 000 13z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Ведущий вечера</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">Задаёт ритм и снимает неловкость — всё идёт само собой.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4-2.5-7-5.5-7-9a4 4 0 017-2.6A4 4 0 0119 12c0 3.5-3 6.5-7 9z"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Лёгкая атмосфера</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">Равное число парней и девушек и формат, в котором комфортно каждому.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8H4v-8M2 8h20v4H2zM12 8V4M12 8c-2 0-4-1-4-2.5S9 3 12 8zM12 8c2 0 4-1 4-2.5S15 3 12 8z"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Депозит в баре 700 ₽</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">Уже включён в стоимость билета — тратишь на напитки в этот же вечер.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <svg class="w-6 h-6 text-accent shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+            <div>
+              <h3 class="font-display text-lg font-600">Подарки за совпадения</h3>
+              <p class="text-muted text-sm mt-1 leading-relaxed">За взаимные симпатии — повод для второй встречи: билеты на мероприятия, мастер-классы, квесты и необычные свидания.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ О ПРОЕКТЕ ============ -->
+    <section class="mx-auto max-w-content px-5 py-20 sm:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-4">О проекте</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight">Мы придумали «Три метра», потому что вживую всё честнее</h2>
+        <p class="mt-6 text-muted leading-relaxed">
+          Устали от бесконечных переписок, которые ничем не заканчиваются. Захотелось места, куда можно
+          прийти одному и за один вечер познакомиться с несколькими интересными людьми — спокойно, без
+          давления и без клубного шума. Так появились наши камерные вечера в центре Ростова.
+        </p>
+        <p class="mt-4 text-muted leading-relaxed">
+          Мы держим равное число парней и девушек, следим за атмосферой и делаем так, чтобы даже тем, кто
+          «не умеет знакомиться», было легко. Три метра — это расстояние живого разговора. Остальное
+          случается само.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="bg-elevated border-t border-white/5">
+      <div class="mx-auto max-w-3xl px-5 py-20 sm:py-28">
+        <p class="eyebrow mb-4">Вопросы</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-600 leading-tight mb-10">Коротко о том, что чаще всего волнует</h2>
+
+        <div class="divide-y divide-white/8">
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              Я стесняюсь и не умею знакомиться. Мне подойдёт?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">Именно для этого и есть формат. Ведущий задаёт ритм, разговоры короткие и один на один — не нужно ничего придумывать и подходить к незнакомцам самому.</p></div></div>
+          </details>
+
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              А если мне никто не понравится?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">Это нормально и ни к чему не обязывает. Ты в любом случае проведёшь приятный вечер в хорошем месте и приятной компании. Симпатии отмечаются приватно.</p></div></div>
+          </details>
+
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              Сколько человек будет на вечере?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">12–15 пар — камерный формат. Держим равное число парней и девушек одной возрастной группы.</p></div></div>
+          </details>
+
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              Есть ли дресс-код?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">Строгого дресс-кода нет. Приходи так, как тебе комфортно и как пошёл бы в хорошее кафе вечером — smart casual в самый раз.</p></div></div>
+          </details>
+
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              А вдруг встречу знакомых?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">Ничего страшного в этом нет — сюда приходят открытые люди, которые хотят знакомиться. Площадка закрытая, только участники вечера.</p></div></div>
+          </details>
+
+          <details class="faq-item group py-2">
+            <summary class="flex items-center justify-between cursor-pointer list-none py-4 font-display text-lg font-500">
+              Как проходит оплата?
+              <svg class="faq-chevron w-5 h-5 text-accent shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel"><div><p class="pb-4 text-muted leading-relaxed">Билет оплачивается онлайн при регистрации — так мы держим равный баланс и бронируем твоё место. В стоимость уже входит депозит 700 ₽ в баре.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ФИНАЛЬНЫЙ CTA ============ -->
+    <section class="relative overflow-hidden grain">
+      <div class="media-ph absolute inset-0 opacity-60" data-label="" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-bg/80" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-content px-5 py-24 text-center">
+        <h2 class="font-display text-4xl sm:text-5xl font-600 leading-tight max-w-2xl mx-auto">
+          Ближайший вечер — <span class="text-accent italic">17 июля</span>
+        </h2>
+        <p class="mt-5 text-muted max-w-lg mx-auto">Выбери дату и группу — место бронируется сразу после оплаты.</p>
+        <a href="#events" class="btn-primary rounded-full px-8 py-4 mt-8 inline-block">Выбрать вечер</a>
+      </div>
+    </section>
+
+    <!-- ============ ФУТЕР ============ -->
+    <footer class="border-t border-white/8">
+      <div class="mx-auto max-w-content px-5 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
+          <div>
+            <div class="font-display text-2xl font-600">Три&nbsp;метра</div>
+            <p class="mt-2 text-sm text-muted max-w-xs">Вечера живых знакомств в центре Ростова-на-Дону. Бар-кафе «Gasgas», Кировский&nbsp;просп.,&nbsp;51.</p>
+          </div>
+          <nav class="flex flex-col gap-3 text-sm" aria-label="Контакты">
+            <a href="https://t.me/" class="flex items-center gap-2 text-muted hover:text-accent transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.5-.9.5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2l-10.5 6.6-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1.5z"/></svg>
+              Telegram администратора
+            </a>
+            <a href="https://instagram.com/" class="flex items-center gap-2 text-muted hover:text-accent transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram-канал
+            </a>
+          </nav>
+        </div>
+        <div class="mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row gap-2 sm:justify-between text-xs text-muted/70">
+          <span>© 2026 Три метра. Мероприятия 18+.</span>
+          <span>Ростов-на-Дону</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============ STICKY MOBILE CTA ============ -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-bg/85 backdrop-blur-md border-t border-white/8" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
+    <a href="#events" class="btn-primary rounded-full py-3.5 text-center block">Выбрать вечер</a>
+  </div>
+
+  <!-- ============ REGISTRATION MODAL ============ -->
+  <dialog id="reg-modal" class="bg-surface text-fg rounded-2xl p-0 w-[min(92vw,460px)] border border-white/10 backdrop:bg-black/70">
+    <form id="reg-form" method="dialog" class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <p class="eyebrow mb-2">Регистрация</p>
+          <h3 class="font-display text-2xl font-600">Записаться на вечер</h3>
+        </div>
+        <button type="button" id="reg-close" class="text-muted hover:text-fg transition-colors -mt-1" aria-label="Закрыть">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- Selected event summary -->
+      <div class="rounded-xl bg-surface2 border border-white/8 px-4 py-3 mb-6">
+        <div class="font-mono text-xs uppercase tracking-wider text-accent" id="reg-date">Пятница, 17 июля, 19:00</div>
+        <div class="text-sm text-muted mt-1" id="reg-group">Младшая группа</div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="f-name" class="block text-sm text-muted mb-1.5">Имя <span class="text-accent">*</span></label>
+          <input id="f-name" name="name" type="text" required autocomplete="name"
+            class="w-full rounded-lg bg-elevated border border-white/10 px-4 py-3 text-fg placeholder:text-muted/50 focus:border-accent outline-none"
+            placeholder="Как тебя зовут" />
+        </div>
+        <div>
+          <label for="f-phone" class="block text-sm text-muted mb-1.5">Телефон <span class="text-accent">*</span></label>
+          <input id="f-phone" name="phone" type="tel" required autocomplete="tel"
+            class="w-full rounded-lg bg-elevated border border-white/10 px-4 py-3 text-fg placeholder:text-muted/50 focus:border-accent outline-none"
+            placeholder="+7 ___ ___ __ __" />
+        </div>
+        <div>
+          <label for="f-contact" class="block text-sm text-muted mb-1.5">Или где удобно связаться</label>
+          <input id="f-contact" name="contact" type="text"
+            class="w-full rounded-lg bg-elevated border border-white/10 px-4 py-3 text-fg placeholder:text-muted/50 focus:border-accent outline-none"
+            placeholder="Telegram, Instagram или MAX" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary rounded-full w-full py-4 mt-6">Перейти к оплате</button>
+      <p class="mt-3 text-center text-xs text-muted/70">Билет включает депозит 700 ₽ в баре. Место бронируется после оплаты.</p>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var modal   = document.getElementById('reg-modal');
+      var dateEl  = document.getElementById('reg-date');
+      var groupEl = document.getElementById('reg-group');
+      var form    = document.getElementById('reg-form');
+
+      function openModal(date, group) {
+        if (date)  dateEl.textContent  = date;
+        if (group) groupEl.textContent = group;
+        if (typeof modal.showModal === 'function') { modal.showModal(); }
+        else { modal.setAttribute('open', ''); }
+        var firstInput = document.getElementById('f-name');
+        if (firstInput) setTimeout(function(){ firstInput.focus(); }, 50);
+      }
+
+      document.querySelectorAll('.js-register').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-date'), btn.getAttribute('data-group'));
+        });
+      });
+
+      document.getElementById('reg-close').addEventListener('click', function () { modal.close(); });
+
+      // Click on backdrop closes modal
+      modal.addEventListener('click', function (e) {
+        var r = modal.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) modal.close();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // TODO: интеграция с платёжным шлюзом (ЮKassa / Тинькофф / CloudPayments).
+        // Здесь передаём name, phone, contact + выбранный вечер и редиректим на оплату.
+        var btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Переходим к оплате…';
+        btn.disabled = true;
+        // window.location.href = paymentUrl;  // ← подставить ссылку на оплату
+      });
+    })();
+  </script>
+</body>
+</html>
